@@ -82,24 +82,11 @@ _RANGE_SENTENCE = (" The ids on this page are the consecutive whole numbers from
 _RANGE_CLAUSE = " -- a whole number between {MIN_ID} and {MAX_ID}"
 
 _RULE3 = "(3) For TYPE, use a short realistic query, not the whole task sentence."
-_RULE7 = "(7) Never choose an action that submits personal data or logs in."
-_VALUE_FIELD = "<the text to type or the option to select, or 'None' for CLICK>"
-_EXPL = (" The typed text must be in the language and script of the page, not in English, unless the "
-         "page itself is in English. This includes names of places, people and products: write them "
-         "the way the page's language writes them.")
-_RULE8 = ("\n(8) LANGUAGE OF TYPED TEXT. For TYPE, VALUE must be written in the language and script of "
-          "the page, not in English, unless the page itself is in English. This includes names of "
-          "places, people and products: write them the way the page's language writes them. This rule "
-          "is only about VALUE; write your thoughts and summary as usual.")
 
 # variant name -> list of (old, new) replacements on the system prompt; each `old` occurs once.
 VARIANTS = {
-    "typelang": [(_RULE3, _RULE3 + " Write the text you type in the language of the page.")],
-    "typelangA": [(_RULE3, _RULE3 + _EXPL)],
-    "typelangB": [(_RULE7, _RULE7 + _RULE8)],
-    "typelangC": [(_RULE7, _RULE7 + _RULE8),
-                  (_VALUE_FIELD, "<the text to type (in the page's language and script, "
-                                 "see rule 8) or the option to select, or 'None' for CLICK>")],
+    "type-in-page-language": [
+        (_RULE3, _RULE3 + " Write the text you type in the language of the page.")],
 }
 
 

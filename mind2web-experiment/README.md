@@ -47,8 +47,8 @@ python run.py --data data/bn.json --provider vertex --model gemini-3.1-flash-lit
 # mixed languages: task sentence from --task-data, page from --data (here: Bengali task, English page)
 python run.py --data data/en.json --task-data data/bn.json ... --out runs/bn-task_en-page
 
-# prompt variant (extra rule about the language of typed text): typelang, typelangA, typelangB, typelangC
-python run.py ... --prompt-variant typelang --out runs/bn_mistral__typelang
+# prompt variant: one extra sentence asking the agent to type in the page's language
+python run.py ... --prompt-variant type-in-page-language --out runs/bn_mistral_type-in-page-language
 
 # quick try on the first N steps
 python run.py ... --limit 20

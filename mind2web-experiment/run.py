@@ -1,7 +1,7 @@
 """Run the agent on a dataset: one model call per step, one JSON record per step.
 
   python run.py --data data/bn.json --provider openrouter --model deepseek/deepseek-v4.1-flash-1017 \
-      --mode online --out runs/bn_deepseek [--task-data data/en.json] [--prompt-variant typelang] \
+      --mode online --out runs/bn_deepseek [--task-data data/en.json] [--prompt-variant type-in-page-language] \
       [--limit N] [--opts '{"max_tokens": 4096}'] [--workers 8] [--no-skip]
 
 --task-data: mixed run (task sentence from that file, page from --data).
