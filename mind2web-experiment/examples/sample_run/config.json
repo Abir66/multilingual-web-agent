@@ -1,0 +1,15 @@
+{
+ "data": "examples/sample_task.json",
+ "task_data": null,
+ "provider": "vertex",
+ "model": "gemini-3.8-flash",
+ "mode": "online",
+ "out": "examples/sample_run",
+ "prompt_variant": null,
+ "limit": null,
+ "opts": {},
+ "workers": 8,
+ "no_skip": false,
+ "n_steps": 8,
+ "date": "2026-11-26"
+}

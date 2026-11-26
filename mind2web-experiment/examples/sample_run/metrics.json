@@ -1,0 +1,39 @@
+{
+ "n_steps": 8,
+ "element_acc": 0.5,
+ "op_f1": 0.75,
+ "step_acc": 0.5,
+ "step_acc_loose": 0.5,
+ "task_success": 0.0,
+ "n_tasks": 1,
+ "by_op": {
+  "CLICK": {
+   "n_steps": 6,
+   "element_acc": 0.3333333333333333,
+   "op_f1": 0.6666666666666666,
+   "step_acc": 0.3333333333333333,
+   "step_acc_loose": 0.3333333333333333
+  },
+  "TYPE": {
+   "n_steps": 1,
+   "element_acc": 1.0,
+   "op_f1": 1.0,
+   "step_acc": 1.0,
+   "step_acc_loose": 1.0
+  },
+  "SELECT": {
+   "n_steps": 1,
+   "element_acc": 1.0,
+   "op_f1": 1.0,
+   "step_acc": 1.0,
+   "step_acc_loose": 1.0
+  }
+ },
+ "status_counts": {
+  "ok": 8
+ },
+ "parse_status_counts": {
+  "ok": 8
+ },
+ "cut_off": 0
+}

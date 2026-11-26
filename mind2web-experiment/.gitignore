@@ -1,0 +1,19 @@
+# data and run outputs
+data/
+runs/
+*.jsonl
+!examples/**/*.jsonl
+
+# secrets
+.env
+.env.*
+!.env.example
+secrets/
+*credentials*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
