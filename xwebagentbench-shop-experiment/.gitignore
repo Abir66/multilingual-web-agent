@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+data/
+search_engine/*/
+inputs/
+runs/
+saved_log/
+fixed_log*.jsonl
+user_session_logs/

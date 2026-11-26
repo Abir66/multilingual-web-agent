@@ -1,0 +1,687 @@
+[
+{
+"hi": 1,
+"en": 57,
+"zh": 2,
+"ru": 4,
+"es": 5,
+"asin": "B0892JYS9N",
+"attrs": [
+"storage space"
+],
+"opts": [
+"40*40*43cm"
+],
+"price_cap": 120.0
+},
+{
+"hi": 3,
+"en": 60,
+"zh": 3,
+"ru": 5,
+"es": 7,
+"asin": "B09NDJV2R6",
+"attrs": [
+"easy carry",
+"travel bottles"
+],
+"opts": [],
+"price_cap": 60.0
+},
+{
+"hi": 4,
+"en": 61,
+"zh": 4,
+"ru": 6,
+"es": 8,
+"asin": "B08XPYZ2TH",
+"attrs": [
+"usb port"
+],
+"opts": [
+"black"
+],
+"price_cap": 80.0
+},
+{
+"hi": 9,
+"en": 77,
+"zh": 7,
+"ru": 8,
+"es": 9,
+"asin": "B00JGXF99E",
+"attrs": [
+"non gmo"
+],
+"opts": [
+"15 pound (pack of 1)"
+],
+"price_cap": 130.0
+},
+{
+"hi": 12,
+"en": 84,
+"zh": 10,
+"ru": 12,
+"es": 12,
+"asin": "B07WHJ8ZLX",
+"attrs": [
+"high speed"
+],
+"opts": [
+"gray"
+],
+"price_cap": 40.0
+},
+{
+"hi": 15,
+"en": 106,
+"zh": 12,
+"ru": 17,
+"es": 14,
+"asin": "B07RLVXV5B",
+"attrs": [
+"compatible apple"
+],
+"opts": [
+"a-navy blue"
+],
+"price_cap": 40.0
+},
+{
+"hi": 22,
+"en": 134,
+"zh": 23,
+"ru": 25,
+"es": 24,
+"asin": "B09P1GXX9Q",
+"attrs": [
+"polyester spandex"
+],
+"opts": [
+"black",
+"x-large"
+],
+"price_cap": 50.0
+},
+{
+"hi": 23,
+"en": 142,
+"zh": 25,
+"ru": 27,
+"es": 27,
+"asin": "B000VOHH8I",
+"attrs": [
+"long lasting"
+],
+"opts": [
+"6.76 fl oz (pack of 1)"
+],
+"price_cap": 90.0
+},
+{
+"hi": 27,
+"en": 153,
+"zh": 28,
+"ru": 30,
+"es": 34,
+"asin": "B09QMJ9PN2",
+"attrs": [
+"high quality"
+],
+"opts": [
+"a-8"
+],
+"price_cap": 50.0
+},
+{
+"hi": 32,
+"en": 165,
+"zh": 29,
+"ru": 32,
+"es": 35,
+"asin": "B09NZDB484",
+"attrs": [
+"sugar free"
+],
+"opts": [
+"salted caramel"
+],
+"price_cap": 40.0
+},
+{
+"hi": 33,
+"en": 166,
+"zh": 30,
+"ru": 33,
+"es": 36,
+"asin": "B07ZW2WP2S",
+"attrs": [
+"coconut oil",
+"fluoride free"
+],
+"opts": [],
+"price_cap": 40.0
+},
+{
+"hi": 38,
+"en": 189,
+"zh": 36,
+"ru": 41,
+"es": 40,
+"asin": "B09D77KB16",
+"attrs": [
+"highly pigmented"
+],
+"opts": [
+"r901"
+],
+"price_cap": 50.0
+},
+{
+"hi": 41,
+"en": 197,
+"zh": 42,
+"ru": 45,
+"es": 45,
+"asin": "B00IMX6ZP6",
+"attrs": [
+"anti perspirant"
+],
+"opts": [],
+"price_cap": 140.0
+},
+{
+"hi": 43,
+"en": 200,
+"zh": 43,
+"ru": 46,
+"es": 46,
+"asin": "B07QW1G8MW",
+"attrs": [
+"kosher certified"
+],
+"opts": [],
+"price_cap": 30.0
+},
+{
+"hi": 46,
+"en": 220,
+"zh": 45,
+"ru": 50,
+"es": 49,
+"asin": "B0872P6WRB",
+"attrs": [
+"bird watching"
+],
+"opts": [],
+"price_cap": 60.0
+},
+{
+"hi": 48,
+"en": 226,
+"zh": 47,
+"ru": 51,
+"es": 51,
+"asin": "B09JCBWVZV",
+"attrs": [
+"high power",
+"power amplifier"
+],
+"opts": [
+"amp-power adapter"
+],
+"price_cap": 250.0
+},
+{
+"hi": 49,
+"en": 231,
+"zh": 48,
+"ru": 53,
+"es": 53,
+"asin": "B09P9W683K",
+"attrs": [
+"solid wood"
+],
+"opts": [
+"grey",
+"nightstand"
+],
+"price_cap": 60.0
+},
+{
+"hi": 57,
+"en": 254,
+"zh": 56,
+"ru": 59,
+"es": 57,
+"asin": "B01MRH3SO3",
+"attrs": [
+"solid wood",
+"wood frame"
+],
+"opts": [
+"natural"
+],
+"price_cap": 200.0
+},
+{
+"hi": 60,
+"en": 272,
+"zh": 59,
+"ru": 61,
+"es": 63,
+"asin": "B097QYCG3Y",
+"attrs": [
+"high quality"
+],
+"opts": [],
+"price_cap": 70.0
+},
+{
+"hi": 66,
+"en": 294,
+"zh": 62,
+"ru": 66,
+"es": 68,
+"asin": "B077PR9TL4",
+"attrs": [
+"sensitive skin"
+],
+"opts": [
+"mn4"
+],
+"price_cap": 40.0
+},
+{
+"hi": 84,
+"en": 339,
+"zh": 76,
+"ru": 79,
+"es": 84,
+"asin": "B00HQUSPMW",
+"attrs": [
+"fully cooked",
+"shelf stable"
+],
+"opts": [],
+"price_cap": 130.0
+},
+{
+"hi": 86,
+"en": 341,
+"zh": 78,
+"ru": 80,
+"es": 85,
+"asin": "B08L4C63YF",
+"attrs": [
+"long lasting"
+],
+"opts": [],
+"price_cap": 100.0
+},
+{
+"hi": 90,
+"en": 371,
+"zh": 80,
+"ru": 84,
+"es": 88,
+"asin": "B00IS5V1SE",
+"attrs": [
+"hair loss",
+"sulfate free"
+],
+"opts": [
+"8.12 fl oz (pack of 1)"
+],
+"price_cap": 70.0
+},
+{
+"hi": 98,
+"en": 434,
+"zh": 87,
+"ru": 95,
+"es": 95,
+"asin": "B07ST3YB1W",
+"attrs": [
+"core i5"
+],
+"opts": [
+"16gb ram | 256gb ssd"
+],
+"price_cap": 220.0
+},
+{
+"hi": 106,
+"en": 449,
+"zh": 95,
+"ru": 101,
+"es": 99,
+"asin": "B016B10NAS",
+"attrs": [
+"hair styling"
+],
+"opts": [
+"extra round brush 53mm"
+],
+"price_cap": 30.0
+},
+{
+"hi": 125,
+"en": 546,
+"zh": 110,
+"ru": 115,
+"es": 112,
+"asin": "B08XJF919X",
+"attrs": [
+"easy clean"
+],
+"opts": [
+"1.0mm"
+],
+"price_cap": 40.0
+},
+{
+"hi": 127,
+"en": 548,
+"zh": 111,
+"ru": 117,
+"es": 114,
+"asin": "B07MLH8SHQ",
+"attrs": [
+"high protein"
+],
+"opts": [
+"brick oven pizza"
+],
+"price_cap": 40.0
+},
+{
+"hi": 130,
+"en": 556,
+"zh": 113,
+"ru": 119,
+"es": 117,
+"asin": "B09RFM8Q7G",
+"attrs": [
+"sensitive teeth"
+],
+"opts": [
+"7-14 year",
+"yellow-f"
+],
+"price_cap": 40.0
+},
+{
+"hi": 134,
+"en": 591,
+"zh": 119,
+"ru": 124,
+"es": 122,
+"asin": "B08GFG8SV9",
+"attrs": [
+"hyaluronic acid",
+"paraben free"
+],
+"opts": [],
+"price_cap": 120.0
+},
+{
+"hi": 136,
+"en": 596,
+"zh": 120,
+"ru": 126,
+"es": 124,
+"asin": "B08P7KK2F3",
+"attrs": [
+"living room",
+"tempered glass",
+"wood frame"
+],
+"opts": [],
+"price_cap": 240.0
+},
+{
+"hi": 137,
+"en": 597,
+"zh": 121,
+"ru": 127,
+"es": 125,
+"asin": "B09MQVPBKV",
+"attrs": [
+"teeth whitening"
+],
+"opts": [],
+"price_cap": 40.0
+},
+{
+"hi": 142,
+"en": 606,
+"zh": 123,
+"ru": 133,
+"es": 132,
+"asin": "B095JHKLGD",
+"attrs": [
+"ankle strap",
+"open toe"
+],
+"opts": [
+"0 # beige",
+"8"
+],
+"price_cap": 140.0
+},
+{
+"hi": 149,
+"en": 636,
+"zh": 132,
+"ru": 139,
+"es": 140,
+"asin": "B099XBMPLZ",
+"attrs": [
+"elastic waist"
+],
+"opts": [
+"black"
+],
+"price_cap": 30.0
+},
+{
+"hi": 152,
+"en": 646,
+"zh": 137,
+"ru": 143,
+"es": 144,
+"asin": "B08NX177PT",
+"attrs": [
+"easy install",
+"wireless charging"
+],
+"opts": [
+"green"
+],
+"price_cap": 30.0
+},
+{
+"hi": 157,
+"en": 654,
+"zh": 142,
+"ru": 147,
+"es": 148,
+"asin": "B08Q2WDK2B",
+"attrs": [
+"fragrance free"
+],
+"opts": [],
+"price_cap": 60.0
+},
+{
+"hi": 164,
+"en": 677,
+"zh": 149,
+"ru": 157,
+"es": 158,
+"asin": "B01MFFYQW3",
+"attrs": [
+"damaged hair"
+],
+"opts": [],
+"price_cap": 60.0
+},
+{
+"hi": 167,
+"en": 684,
+"zh": 150,
+"ru": 159,
+"es": 160,
+"asin": "B08K38RMW7",
+"attrs": [
+"soft material"
+],
+"opts": [
+"c-blue"
+],
+"price_cap": 60.0
+},
+{
+"hi": 169,
+"en": 689,
+"zh": 153,
+"ru": 161,
+"es": 162,
+"asin": "B096MGWMM2",
+"attrs": [
+"batteries included"
+],
+"opts": [],
+"price_cap": 30.0
+},
+{
+"hi": 175,
+"en": 718,
+"zh": 163,
+"ru": 168,
+"es": 168,
+"asin": "B07Z647R7C",
+"attrs": [
+"clear glass"
+],
+"opts": [],
+"price_cap": 180.0
+},
+{
+"hi": 177,
+"en": 734,
+"zh": 168,
+"ru": 169,
+"es": 173,
+"asin": "B098DL2LS5",
+"attrs": [
+"fluoride free",
+"natural ingredients"
+],
+"opts": [],
+"price_cap": 50.0
+},
+{
+"hi": 178,
+"en": 736,
+"zh": 169,
+"ru": 171,
+"es": 174,
+"asin": "B08TJ1VF6P",
+"attrs": [
+"super soft"
+],
+"opts": [
+"50 x 60 inches"
+],
+"price_cap": 40.0
+},
+{
+"hi": 182,
+"en": 755,
+"zh": 178,
+"ru": 179,
+"es": 182,
+"asin": "B09PGDQXVL",
+"attrs": [
+"easy use",
+"wireless bluetooth"
+],
+"opts": [],
+"price_cap": 120.0
+},
+{
+"hi": 183,
+"en": 757,
+"zh": 179,
+"ru": 180,
+"es": 183,
+"asin": "B08XWZSS3T",
+"attrs": [
+"glass screen"
+],
+"opts": [
+"38 mm"
+],
+"price_cap": 20.0
+},
+{
+"hi": 185,
+"en": 761,
+"zh": 182,
+"ru": 183,
+"es": 185,
+"asin": "B09G2YMNLC",
+"attrs": [
+"output protection"
+],
+"opts": [],
+"price_cap": 40.0
+},
+{
+"hi": 188,
+"en": 767,
+"zh": 186,
+"ru": 186,
+"es": 188,
+"asin": "B07MDLKPXY",
+"attrs": [
+"batteries included"
+],
+"opts": [],
+"price_cap": 40.0
+},
+{
+"hi": 189,
+"en": 771,
+"zh": 190,
+"ru": 188,
+"es": 190,
+"asin": "B08G1H75XN",
+"attrs": [
+"living room"
+],
+"opts": [
+"2.95ft wire,3-pack",
+"blue"
+],
+"price_cap": 210.0
+},
+{
+"hi": 198,
+"en": 791,
+"zh": 198,
+"ru": 197,
+"es": 199,
+"asin": "B09PR9C6B7",
+"attrs": [
+"dining room",
+"easy assemble",
+"solid wood"
+],
+"opts": [],
+"price_cap": 250.0
+}
+]
