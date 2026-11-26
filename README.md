@@ -1,52 +1,52 @@
-# Multilingual web agents
+# Multilingual Web Agents
 
-Do AI web agents do worse when the task and the website are not in English? This repository holds
-the code we used to find out. We test the same tasks in up to 7 languages: English (en), Bengali (bn),
-Hindi (hi), Spanish (es), Portuguese (pt), Chinese (zh) and Russian (ru).
+Do AI web agents perform in languages other than English? This repository holds
+the code behind our work on that question. We give agents the same tasks in up to seven
+languages (English, Bengali, Hindi, Spanish, Portuguese, Chinese and Russian) and compare how
+well they do in each one.
 
-## What is in here
+## Overview
 
-| Folder | What it is | Languages |
-|---|---|---|
-| [`multilingual-mind2web/`](multilingual-mind2web/) | Saved web pages from Mind2Web (100 tasks, 790 steps). At each step the model picks one button, box or link and says what to do with it. Each step is scored. You can also mix languages, e.g. a Hindi task on an English page. | all 7 |
-| [`live-website/`](live-website/) | An agent doing whole tasks on 9 real websites (YouTube, Wikipedia, Google Flights, ...). 35 tasks × 7 languages = 245 tasks. A model judges each run from screenshots, and simple page checks back it up. | all 7 |
-| [`x-webagentbench-exp/`](x-webagentbench-exp/) | An agent shopping on the X-WebAgentBench test shop: 47 shopping requests that exist in all 5 of its languages. Upstream code, trimmed, with our fixes marked. | en hi zh ru es |
-| [`translation/`](translation/) | The tool that translated the Mind2Web pages, task sentences and typed text from English into the other 6 languages. | en → 6 |
+The study uses four testbeds, and each one lives in its own folder with its own README:
 
-Each folder has its own README with setup, one example run, how to reproduce the paper runs and how to score them.
-The code works with any model on [OpenRouter](https://openrouter.ai) or with Gemini on Google Vertex AI.
+| Folder                                              | What it does                                                                                                                                                                                                                                            |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`multilingual-mind2web/`](multilingual-mind2web/) | An test on saved Mind2Web pages translated into all seven languages (100 tasks, 790 steps). At each step the model picks one element on the page and the action to take, and each step is scored on its own. Task and page languages can also be mixed. |
+| [`live-website/`](live-website/)                   | An agent doing whole tasks on nine real websites, such as YouTube, Wikipedia and Google Flights: 35 tasks in all seven languages. A model grades each run from screenshots.                                                                             |
+| [`x-webagentbench-exp/`](x-webagentbench-exp/)     | An agent shopping in the X-WebAgentBench online shop, on 47 shopping requests that exist in English, Hindi, Chinese, Russian and Spanish.                                                                                                               |
 
-## Data and run logs
 
-The large files are on Hugging Face, not in this repository:
-- the translated Mind2Web dataset (password zip, gated, because Mind2Web asks that its test data is not posted in plain text);
-- the run logs of every model in the paper, one repository per experiment (Mind2Web, live websites, shop).
+[`translation/`](translation/) contains our translation pipeline for translating the Mind2Web pages.
 
-The links will be added here when the repositories are public.
 
-## What we found (short)
+All the code can call any model on [OpenRouter](https://openrouter.ai), or Gemini on Google
+Vertex AI. The Mind2Web and live-website code also works with any OpenAI-compatible API.
 
-- **Saved Mind2Web pages:** almost every model is a little worse outside English, usually by 0 to 3 points of 100.
-  Bengali and Hindi lose the most. Models still find the right button; much of the loss is on typing steps, where they type the English word.
-- **Shop:** under the benchmark's own rules, Hindi is the only clear loss, for 3 of 4 models. Most of it comes from searching in English letters in an all-Hindi shop.
-- **Live websites:** no clear language gap (35 tasks per language). The website matters much more than the language.
-
-## Quick start
+## Setup
 
 ```bash
 git clone https://github.com/Abir66/multilingual-web-agent.git
-cd multilingual-web-agent/multilingual-mind2web     # or live-website, x-webagentbench-exp, translation
-cat README.md
+cd multilingual-web-agent/multilingual-mind2web    # or live-website, x-webagentbench-exp, translation
+pip install -r requirements.txt
+cp .env.example .env                               # then add your API keys
 ```
 
-API keys go in a `.env` file in each folder (copy `.env.example`). Never commit it.
+Each folder is independent, with its own requirements and its own `.env`. The folder READMEs
+explain the keys they need, how to run one example, and how to reproduce the paper's runs and
+scores.
 
-## Credits
+## Data and run logs
 
-- Mind2Web (Deng et al., 2023): tasks and saved pages.
-- SeeAct: the live-website agent is based on it (licence in `live-website/web/LICENSE-SeeAct`).
-- X-WebAgentBench (ACL 2025 Findings): the shop, its data and its scoring (MIT licence in `x-webagentbench-exp/LICENSE`).
+Both are on Hugging Face. The translated Mind2Web dataset is [Abir66/multilingual-mind2web](https://huggingface.co/datasets/Abir66/multilingual-mind2web), and the run logs
+of every model in the paper are in [Abir66/multilingual-web-agent-runs](https://huggingface.co/datasets/Abir66/multilingual-web-agent-runs), one folder per experiment. The translated pages come
+from Mind2Web's test split, so we share them as a password-protected, gated download, as
+Mind2Web asks.
 
-## Citation
+## Acknowledgements
 
-Coming with the paper.
+The tasks and saved pages come from [Mind2Web](https://github.com/OSU-NLP-Group/Mind2Web)
+(Deng et al., 2023). The live-website agent is based on
+[SeeAct](https://github.com/OSU-NLP-Group/SeeAct) (licence in `live-website/web/LICENSE-SeeAct`).
+The shop, its data and its scoring come from
+[X-WebAgentBench](https://github.com/WPENGxs/X-WebAgentBench) (ACL 2025 Findings, MIT licence in
+`x-webagentbench-exp/LICENSE`).

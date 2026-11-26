@@ -1,30 +1,66 @@
-# X-WebAgentBench shop experiment (online shop, 5 languages)
-## What it is
-An AI agent shops on the X-WebAgentBench site in English, Hindi, Chinese, Russian and Spanish. It gets
-47 matched requests (same product, same goal in every language), reads the page text, then searches,
-clicks and buys, with at most 40 model calls per request. This is upstream commit 15ad2ab, trimmed to
-what we used; our changes are marked `# ours:` and listed in `CHANGES.md`.
+# X-WebAgentBench Shop Experiment
+
+An online test of a shopping agent in the [X-WebAgentBench](https://github.com/WPENGxs/X-WebAgentBench)
+shop, in English, Hindi, Chinese, Russian and Spanish. The agent gets 47 shopping requests that
+exist in all five languages (same product, same goal), reads each page as text, and searches,
+clicks and buys, with at most 40 model calls per request. The shop scores each purchase from 0
+to 1 by how well it matches the request.
+
+This folder is the X-WebAgentBench code (commit 15ad2ab, MIT licence in `LICENSE`), trimmed to
+what we used. Our changes are marked `# ours:` in the code and listed in `CHANGES.md`.
+
 ## Setup
-1. Python environments and the data (about 5 GB, not included): follow the
-   [upstream README](https://github.com/WPENGxs/X-WebAgentBench#data-prepare), unzip into `data/`. Extra packages: `pip install -r requirements.txt`.
-2. `bash build_index.sh` builds the search index for the 5 languages. `bash start_site.sh` starts the shop on port 3000 (about 2 minutes).
-3. `cp .env.example .env` and fill in `OPENROUTER_API_KEY` (and `GOOGLE_CLOUD_PROJECT` if you use Google Vertex).
-## Run one experiment
+
+1. Set up the Python environment and download the shop data (about 5 GB) as described in the
+   [X-WebAgentBench README](https://github.com/WPENGxs/X-WebAgentBench#data-prepare), unzip the
+   data into `data/`, then run `pip install -r requirements.txt`.
+2. Build the search index for the five languages with `bash build_index.sh`.
+3. Start the shop with `bash start_site.sh`. It serves on port 3000 and takes about two minutes to
+   load. It gives every product the same price in every language, and logs each purchase to
+   `fixed_log.jsonl` for scoring.
+4. Run `cp .env.example .env` and set `OPENROUTER_API_KEY`, or `GOOGLE_CLOUD_PROJECT` if you call
+   Gemini on Vertex AI (after `gcloud auth application-default login`).
+
+## Running
+
+With the shop running:
+
 ```bash
-python run.py --model deepseek/deepseek-v4.1-flash-1017 --host deepinfra/fp8 --reasoning off --langs en hi zh ru es --out runs
+python run.py --model deepseek/deepseek-v4.1-flash-1017 --host deepinfra/fp8 --reasoning off \
+    --langs en hi zh ru es --out runs --limit 3
 ```
-Options: `--rules benchmark|relaxed` (benchmark: a wrong action ends the request with score 0; relaxed: it is ignored and the agent goes on),
-`--prompt plain|page-language` (page-language adds "Write your search text in the language of the page."),
-`--reasoning off|minimal|on` (whether the model thinks before answering), `--resume-from <folder>` (redo only the requests benchmark rules ended early),
-`--max-usd`, `--limit`, `--calls-per-minute`. Run `python run.py --help` for all. Results: `runs/<model>/<experiment>/<language>/`.
-## Reproduce the paper
-`bash paper_runs.sh` runs everything (it costs money); or copy single commands from it. Each is commented in plain words.
-## Score
-`python score.py --runs runs --fixed-log fixed_log.jsonl` (your runs) or `--runs <multilingual-shop-runs>` (published runs). It prints, per model, experiment and language,
-the average reward (x100) over the 47 requests and the gap to English with a 95% range and p-values. It reproduces the paper tables.
-## Known limits
-- A request stopped by `--max-usd` can be finished by running the same command again.
-- Resumed runs: when a step fails, the shop page is not rolled back, although the model is told "Nothing was performed".
-- The shop's own reward missed some purchases (option text); `score.py` uses the re-scored "fixed" reward.
-## Credit
-Site, data, prompts and reward come from [X-WebAgentBench](https://github.com/WPENGxs/X-WebAgentBench) (ACL 2025 Findings, MIT licence, see `LICENSE`).
+
+Drop `--limit` to run all 47 requests. Results go to `runs/<model>/<setting>/<language>/`, and a
+finished request is skipped when you run the same command again, so a run that stopped at its
+`--max-usd` cap can be finished that way. The main options are:
+
+- `--api openrouter|vertex`: where the model is called; `--host` picks one OpenRouter host.
+- `--rules benchmark|relaxed`: under the benchmark's own rules a wrong action, such as an invalid
+  click, ends the request with score 0; under relaxed rules it is ignored and the agent goes on.
+- `--prompt plain|page-language`: `page-language` adds the sentence "Write your search text in the
+  language of the page." to the benchmark prompt.
+- `--reasoning off|minimal|on`: whether an OpenRouter model thinks before it answers.
+- `--resume-from <folder>`: redo only the requests that benchmark-rules runs ended early,
+  replaying the earlier answers and then going on under relaxed rules.
+
+`python run.py --help` lists the rest.
+
+## Reproducing the paper
+
+`bash paper_runs.sh` runs every experiment in the paper with Gemini 3.8 Flash, DeepSeek V4.1
+Flash, Qwen3.6 35B-A3B and GPT-6 Luna, each command commented in plain words. It costs money, so
+you may prefer to copy single commands from it. The resumed runs need the benchmark-rules runs of
+the same model first.
+
+## Evaluation
+
+```bash
+python score.py --runs runs                       # your own runs
+python score.py --runs <download>/x-webagentbench # our published runs
+```
+
+For each model, setting and language, `score.py` prints the average score over the 47 requests
+(times 100) and the gap to English, with a 95% bootstrap interval and a sign-test p-value. The
+shop's built-in score misses some correct purchases when option names are translated, so
+`score.py` uses a corrected score that also checks the options against the English product. Our published runs are in the `x-webagentbench/` folder of [Abir66/multilingual-web-agent-runs](https://huggingface.co/datasets/Abir66/multilingual-web-agent-runs); on
+them it reproduces the tables in the paper.
