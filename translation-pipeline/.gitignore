@@ -1,0 +1,20 @@
+# data and run outputs (Mind2Web test text must not be committed)
+work/
+work-*/
+out/
+out-*/
+*.jsonl
+
+# secrets
+.env
+.env.*
+!.env.example
+secrets/
+*credentials*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

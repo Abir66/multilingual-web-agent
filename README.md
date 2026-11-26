@@ -6,3 +6,5 @@
   websites in the same 7 languages (35 task families x 7 = 245 tasks), with a grader and page checks.
 - [`xwebagentbench-shop-experiment/`](xwebagentbench-shop-experiment/): an agent shopping on the
   X-WebAgentBench site in 5 languages (47 matched requests); trimmed upstream code with our changes.
+- [`translation-pipeline/`](translation-pipeline/): the tool that translated the Mind2Web pages,
+  task sentences and typed values from English into the 6 other languages (Gemini by default).

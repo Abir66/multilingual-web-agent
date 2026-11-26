@@ -1,0 +1,45 @@
+{
+ "note": "All strings are base64 (UTF-8) so no Mind2Web test text is stored in plain text.",
+ "type_overrides": [
+  [
+   "bn",
+   "ZmlzaGluZw==",
+   "4Kar4Ka/4Ka24Ka/4KaC"
+  ],
+  [
+   "hi",
+   "ZmlzaGluZw==",
+   "4KSr4KS84KS/4KS24KS/4KSC4KSX"
+  ],
+  [
+   "bn",
+   "c3dpdmVsIHZhY3V1bQ==",
+   "4Ka44KeB4KaH4Kat4KeH4KayIOCmreCnjeCmr+CmvuCmleCngeCmr+CmvOCmvuCmrg=="
+  ],
+  [
+   "hi",
+   "dGFsbGFoYXNzZWU=",
+   "4KSk4KSy4KWN4KS54KS+4KS44KWA"
+  ],
+  [
+   "pt",
+   "SG90ZWwgWGNhcmV0IE1leGljbw==",
+   "SG90ZWwgWGNhcmV0IE3DqXhpY28="
+  ],
+  [
+   "bn",
+   "Q0hJQ0tFTg==",
+   "4Kaa4Ka/4KaV4KeH4Kao"
+  ],
+  [
+   "es",
+   "c29mdHdhcmUgZW5naW5lZXI=",
+   "aW5nZW5pZXJvIGRlIHNvZnR3YXJl"
+  ],
+  [
+   "pt",
+   "c29mdHdhcmUgZW5naW5lZXI=",
+   "ZW5nZW5oZWlybyBkZSBzb2Z0d2FyZQ=="
+  ]
+ ]
+}
