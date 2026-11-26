@@ -1,6 +1,6 @@
 # Multilingual Web Agents
 
-Do AI web agents perform in languages other than English? This repository holds
+How well do web agents perform in languages other than English? This repository holds
 the code behind our work on that question. We give agents the same tasks in up to seven
 languages (English, Bengali, Hindi, Spanish, Portuguese, Chinese and Russian) and compare how
 well they do in each one.
