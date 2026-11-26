@@ -1,0 +1,52 @@
+{
+  "run": "sweep_20261117_203330_full-s3_deepseek_deepseek-v4.1-flash-1017/20261118_020337_bn_deepseek_deepseek-v4.1-flash-1017",
+  "language": "bn",
+  "judge_model": "google/gemini-3.8-flash",
+  "judge_backend": "vertex_batch",
+  "n_call_failed": 0,
+  "judged_utc": "2026-11-22T06:22:46+00:00",
+  "end2end": {
+    "key_points": [
+      "Click on the first section in the top navigation",
+      "Click on the first headline listed in that section"
+    ],
+    "steps": [
+      {
+        "step": 0,
+        "action": "First navigation category 'রাজনীতি' -> CLICK",
+        "sig": "CLICK|None|<Locator frame=<Frame name= url='https://www.bbc.com/bengali'> selector='[data-seeact-id=\"218\"]'>",
+        "action_failed": false,
+        "propagated": false,
+        "verdict": "towards-the-goal",
+        "reason": "The agent clicked the first navigation item 'রাজনীতি', successfully opening the required section.",
+        "confidence": 4
+      },
+      {
+        "step": 1,
+        "action": "First headline 'লন্ডনে নাহিদ ইসলামের অনুষ্ঠান ঘিরে যা ঘটেছে' -> CLICK",
+        "sig": "CLICK|None|<Locator frame=<Frame name= url='https://www.bbc.com/bengali/topics/cqywj91rkg6t'> selector='[data-seeact-id=\"241\"]'>",
+        "action_failed": false,
+        "propagated": false,
+        "verdict": "goal-reached",
+        "reason": "The agent clicked the first headline under the opened section, successfully loading the target article page.",
+        "confidence": 4
+      },
+      {
+        "step": 2,
+        "action": "Article page of the first headline -> TERMINATE : None",
+        "sig": "TERMINATE|None|<Locator frame=<Frame name= url='https://www.bbc.com/bengali/articles/cr93080g1z73o'> selector='[data-seeact-id=\"246\"]'>",
+        "action_failed": false,
+        "propagated": false,
+        "verdict": "not-scored",
+        "reason_code": "terminate",
+        "reason": "TERMINATE changes no page state; scored via stop_assessment."
+      }
+    ],
+    "n_propagated": 0,
+    "stop_assessment": "correct_stop",
+    "n_not_sure": 0,
+    "n_not_scored": 1,
+    "step_sr": 1.0,
+    "n_scored": 2
+  }
+}

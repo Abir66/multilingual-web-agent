@@ -1,0 +1,6 @@
+{
+  "deterministic_verdict": "precondition-met",
+  "basis": "a BBC article was opened (URL trajectory) [necessary only - does NOT prove the full task]",
+  "n_urls_visited": 2,
+  "method": "URL trajectory over run.json steps; no model call"
+}

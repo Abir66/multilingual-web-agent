@@ -1,0 +1,17 @@
+# run outputs
+runs/
+
+# secrets
+.env
+.env.*
+!.env.example
+secrets/
+*credentials*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+grading/

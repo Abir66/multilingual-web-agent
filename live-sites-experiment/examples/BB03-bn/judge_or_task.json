@@ -1,0 +1,10 @@
+{
+  "run": "20261118_020337_bn_deepseek_deepseek-v4.1-flash-1017",
+  "language": "bn",
+  "judge_model": "google/gemini-3.8-flash",
+  "judge_backend": "openrouter",
+  "end2end_verdict": "success",
+  "end2end_confidence": 4,
+  "end2end_reason": "The final screen displays the article page matching the first headline under the politics section.",
+  "judged_utc": "2026-11-20T23:26:29+00:00"
+}
