@@ -96,7 +96,7 @@ def get_base_prompt(language):
     Thought: I think ...
     Action: {env_click[language]}[<something>]
     '''
-    # ours: optional extra sentence (condition b, XWAB_PROMPT_LINE=1); the default prompt is unchanged
+    # ours: optional extra sentence (page-language prompt, XWAB_PROMPT_LINE=1); the default prompt is unchanged
     if os.environ.get('XWAB_PROMPT_LINE'):
         marker = f'    Remember that your keywords in search should be carefully designed. \n'
         assert marker in prompt

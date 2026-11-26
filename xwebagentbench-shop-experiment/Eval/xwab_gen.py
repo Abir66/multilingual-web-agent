@@ -82,7 +82,7 @@ def _call_or(history):
         msgs = [history[0]] + [{'role': 'assistant' if m['role'] == 'system' else m['role'], 'content': m['content']} for m in history[1:]]
     body = {'model': OR_MODEL, 'messages': msgs, 'max_tokens': int(os.environ.get('XWAB_MAX_TOKENS', '4096')), 'stream': False,   # ours: max tokens from env
             'temperature': 0, 'seed': 1,   # ours: temp0 / seed
-            'reasoning': json.loads(os.environ.get('XWAB_OR_REASONING', '{"enabled": false}')),   # ours: thinking off by default; on for condition d; gpt-6-luna: {"effort":"minimal"}
+            'reasoning': json.loads(os.environ.get('XWAB_OR_REASONING', '{"enabled": false}')),   # ours: thinking off by default; on for the thinking runs; gpt-6-luna: {"effort":"minimal"}
             'usage': {'include': True}}
     if OR_PROVIDER: body['provider'] = {'order': [OR_PROVIDER], 'allow_fallbacks': False}
     r = requests.post('https://openrouter.ai/api/v1/chat/completions', json=body, timeout=TIMEOUT,

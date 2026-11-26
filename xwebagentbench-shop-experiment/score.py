@@ -1,7 +1,7 @@
 """Score the shop runs (multilingual-shop-runs) and print the fixed reward per model x condition x language.
 
 usage: python score.py --runs <path to multilingual-shop-runs> [--out results.csv]      (the published runs)
-       python score.py --new <run.sh outdir> [--fixed-log fixed_log.jsonl] [--out results.csv]   (your own run.sh runs)
+       python score.py --runs <run.py output folder> [--fixed-log fixed_log.jsonl] [--out results.csv]   (your own runs)
 
 Reward: 0..1 per request, shown x100 as the mean over the 47 requests. "fixed" = the shop's own score had a bug
 that missed some purchases (option text), so for bought episodes we take the re-scored reward from site_logs/.
@@ -14,7 +14,7 @@ from math import comb
 
 LANGS = ['en', 'hi', 'zh', 'ru', 'es']
 MODELS = ['gemini-3.8-flash', 'deepseek-v4.1-flash', 'qwen3.6-35b-a3b', 'gpt-6-luna']
-CONDS = ['benchmark-rules', 'benchmark-rules-line', 'relaxed-resumed', 'thinking-relaxed']
+CONDS = ['benchmark-rules', 'benchmark-rules-page-language-prompt', 'relaxed-resumed', 'thinking-relaxed']
 THINK_CSV = {'deepseek-v4.1-flash': 'shop10/episodes10.csv', 'gemini-3.8-flash': 'shop11/episodes11.csv'}
 LUNA = 'gpt-6-luna'
 
@@ -49,8 +49,8 @@ class Runs:
         return {e['task']: e for e in jl(os.path.join(self.root, 'runs', model, cond, lang, 'episodes.jsonl'))}
 
     def strict(self, model, prompt):
-        """benchmark-rules (prompt 'plain') or benchmark-rules-line ('line') -> {lang: [(original, fixed)] * 47}"""
-        cond = 'benchmark-rules' if prompt == 'plain' else 'benchmark-rules-line'
+        """benchmark-rules (prompt 'plain') or benchmark-rules-page-language-prompt ('line') -> {lang: [(original, fixed)] * 47}"""
+        cond = 'benchmark-rules' if prompt == 'plain' else 'benchmark-rules-page-language-prompt'
         out = {}
         for lang in LANGS:
             eps = self.episodes(model, cond, lang)
@@ -86,35 +86,33 @@ class Runs:
 
     def get(self, model, cond):
         if cond == 'benchmark-rules': return self.strict(model, 'plain')
-        if cond == 'benchmark-rules-line': return self.strict(model, 'line')
+        if cond == 'benchmark-rules-page-language-prompt': return self.strict(model, 'line')
         if cond == 'relaxed-resumed': return self.resumed(model)
         return self.thinking(model)
 
 
-CODE = {'plain': 'a', 'line': 'b', 'resume': 'c', 'think': 'd'}   # run.sh folder -> condition letter (it is also in the site session id)
-
-
-def fresh(out, fixed_log):
-    """Your own run.sh output <out>/<model>/<plain|line|resume|think>/<lang>/episodes.jsonl. Fixed reward of a bought episode = the site's
-    fixed log line for session fixed_<tag>_<task> (tag = model name without non-letters + condition letter, as in run.sh).
-    Resumed (c): the early-ended plain episodes are replaced by the resumed ones. Only requests present in all 5 languages are used."""
+def own_runs(out, fixed_log):
+    """Your own run.py output <out>/<model>/<setting>/<lang>/episodes.jsonl (same layout as the published runs).
+    Fixed reward of a bought episode = the site's fixed-log line for session fixed_<tag>_<task>, tag = model + setting
+    without non-letters (as run.py sets XWAB_TAG). relaxed-resumed: the early-ended benchmark-rules episodes are replaced
+    by the resumed ones. Only requests present in all 5 languages are used."""
     pairs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tasks', 'pairs5.json')))
     log = {}
     for x in (jl(fixed_log) if os.path.exists(fixed_log) else []):
         log[(x['language'], x['session'].split('/')[-1])] = x['reward_fixed']
     res = {}
     for model in sorted(os.listdir(out)):
-        for folder in ['plain', 'line', 'resume', 'think']:
-            def load(f):
-                return {l: {e['task']: e for e in jl(p)} if os.path.exists(p := os.path.join(out, model, f, l, 'episodes.jsonl')) else {} for l in LANGS}
-            eps = load(folder)
-            if folder == 'resume' and any(eps.values()):
-                base = load('plain'); eps = {l: {**base[l], **eps[l]} for l in LANGS}
-            tag = ''.join(c for c in model if c.isalnum()) + CODE[folder]
+        for cond in CONDS:
+            def load(c):
+                return {l: {e['task']: e for e in jl(p)} if os.path.exists(p := os.path.join(out, model, c, l, 'episodes.jsonl')) else {} for l in LANGS}
+            eps = load(cond)
+            if cond == 'relaxed-resumed' and any(eps.values()):
+                base = load('benchmark-rules'); eps = {l: {**base[l], **eps[l]} for l in LANGS}
+            tag = ''.join(c for c in model + cond if c.isalnum())
             keep = [p for p in pairs if all(p[l] in eps[l] for l in LANGS)]
             if not keep: continue
-            res[(model, folder)] = {l: [(eps[l][p[l]]['reward'], eps[l][p[l]].get('reward_fixed') if folder == 'resume' and eps[l][p[l]].get('reward_fixed') is not None
-                                    else log.get((l, f"fixed_{tag}_{p[l]}"), eps[l][p[l]]['reward'])) for p in keep] for l in LANGS}
+            res[(model, cond)] = {l: [(eps[l][p[l]]['reward'], eps[l][p[l]].get('reward_fixed') if cond == 'relaxed-resumed' and eps[l][p[l]].get('reward_fixed') is not None
+                                  else log.get((l, f"fixed_{tag}_{p[l]}"), eps[l][p[l]]['reward'])) for p in keep] for l in LANGS}
     return res
 
 
@@ -147,18 +145,17 @@ def holm(ps):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--runs', help='path to multilingual-shop-runs (published runs)')
-    ap.add_argument('--new', help='run.sh output folder (your own runs)')
-    ap.add_argument('--fixed-log', default='fixed_log.jsonl', help='site log of purchases, for --new')
+    ap.add_argument('--runs', required=True, help='multilingual-shop-runs (published) or the --out folder of run.py (your own runs)')
+    ap.add_argument('--fixed-log', default='fixed_log.jsonl', help='site log of purchases (your own runs only)')
     ap.add_argument('--out', help='write all rows to this csv')
     args = ap.parse_args()
-    assert args.runs or args.new, 'give --runs or --new'
-    runs = Runs(args.runs) if args.runs else None
-    mine = fresh(args.new, args.fixed_log) if args.new else {}
+    published = os.path.isdir(os.path.join(args.runs, 'site_logs'))   # published data has site_logs/, your own runs do not
+    runs = Runs(args.runs) if published else None
+    mine = {} if published else own_runs(args.runs, args.fixed_log)
     header = ['model', 'condition', 'lang', 'n', 'fixed_x100', 'original_x100', 'gap_x100', 'ci_lo', 'ci_hi',
               'n_better', 'n_worse', 'n_ties', 'p_sign', 'p_holm']
     table = []
-    for cond in (CONDS if runs else ['plain', 'line', 'resume', 'think']):
+    for cond in CONDS:
         block = []  # Holm is over all gaps of one condition
         for model in (MODELS if runs else sorted({m for m, c in mine if c == cond})):
             if runs and not os.path.isdir(os.path.join(args.runs, 'runs', model, cond)): continue

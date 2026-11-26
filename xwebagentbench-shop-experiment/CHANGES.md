@@ -8,7 +8,7 @@ Each change is marked `# ours:` in the code. Upstream behaviour is the default w
 - `Eval/WebShopEnv.py:WEBSHOP_URL`: points to the local site (upstream has a placeholder).
 - `Eval/WebShopEnv.py:webshop_text`: `XWAB_FIX_HASH=1` encodes `%`, `#`, `?` in option values (they broke the page URL).
 - `Eval/WebShopEnv.py:webshopEnv.step`: `XWAB_TAG` makes the site session id unique per process (session id fix).
-- `Eval/WebShop_prompt.py:get_base_prompt`: `XWAB_PROMPT_LINE=1` adds "Write your search text in the language of the page." (condition b).
+- `Eval/WebShop_prompt.py:get_base_prompt`: `XWAB_PROMPT_LINE=1` adds "Write your search text in the language of the page." (page-language prompt).
 - `Eval/WebShop_test.py:test_direct`: rewritten: history reset (fresh history for every episode; upstream reused the old one after an error), one saved line per episode, task ids from `XWAB_TASK_IDS`, end reasons `capped` / `api_fail`.
 - `Eval/WebShop_test.py:test_direct_lenient`: relaxed rules (`XWAB_LENIENT=1`): invalid action gives a note (`XWAB_INVALID_NOTE`) and the same page.
 - `Eval/WebShop_test.py:test_direct_resume`: resume (`XWAB_RESUME_FILE`): replays logged replies, checks each page matches, then continues live under the relaxed rules.
@@ -21,10 +21,10 @@ Each change is marked `# ours:` in the code. Upstream behaviour is the default w
 - `web_agent_site/app_multi.py:__main__`: only 5 languages (en, zh, es, ru, hi) are loaded.
 
 ## Added files
-`run.sh`, `start_site.sh`, `build_index.sh` (5-language version of upstream `reset_index.sh`), `build_inputs.py`, `tasks/`, `.env.example`, `requirements.txt` (upstream list without unused packages).
+`run.py` (starts a run; also builds the resume input), `paper_runs.sh`, `start_site.sh`, `build_index.sh` (5-language version of upstream `reset_index.sh`), `tasks/`, `.env.example`, `requirements.txt` (upstream list without unused packages).
 
 ## Dropped
 Unused model callers (`Eval/model.py`, `os_model.py`), other methods (`translate_en`, `self-translate_en`, `clp_en`), `re_eval.py`, `split_paragraph.py`, `web_agent_site/attributes/`, `search_engine/lucene_searcher.py`, `user_session_logs/`, the extra environment yml files, `data/`.
 
 ## Release fixes (after review)
-- `Eval/WebShop_test.py`: episodes that ended `api_fail` count as not finished, so a re-run retries them (3 loaders). `run.sh`: stops before the run if the key / project / token is missing; the session tag drops non-letters of the model name.
+- `Eval/WebShop_test.py`: episodes that ended `api_fail` count as not finished, so a re-run retries them (3 loaders). `run.py`: stops before the run if the key / project / token is missing; the session tag drops non-letters of the model name.

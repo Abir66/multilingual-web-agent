@@ -134,7 +134,7 @@ class WebShop_test():
                 reward = 0
             return reward, history
 
-    # ours: resume (condition c). Re-plays the logged replies of episodes that the benchmark rules ended early, then lets the model go on under the relaxed rules.
+    # ours: resume (resumed runs). Re-plays the logged replies of episodes that the benchmark rules ended early, then lets the model go on under the relaxed rules.
     def test_direct_resume(self, language, n=50):
         # Input XWAB_RESUME_FILE: jsonl of old episodes (task, lang, history). For each: reset the same session, feed the LOGGED replies in
         # order (no model call) and check that every page text the env gives equals the logged page text (else end='replay_mismatch',
@@ -350,7 +350,7 @@ class WebShop_test():
     # task ids from XWAB_TASK_IDS, capped / api_fail marked as end reasons. Prompts and site calls are unchanged.
     def test_direct(self, language, n=50):
         import os
-        if os.environ.get('XWAB_RESUME_FILE'): return self.test_direct_resume(language, n)  # ours: condition c
+        if os.environ.get('XWAB_RESUME_FILE'): return self.test_direct_resume(language, n)  # ours: resumed runs
         if os.environ.get('XWAB_LENIENT') == '1': return self.test_direct_lenient(language, n)  # ours: relaxed rules
         log_path = f'{self.saved_log_path}_{language}.json'
         ep_path = os.environ.get('XWAB_EPISODES', f'{self.saved_log_path}_{language}_episodes.jsonl')
